@@ -1,6 +1,6 @@
 {
   "name": "blurlock",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Hide anything in photos and videos. AI click-to-select and video tracking, burned-in blur. Free, private, runs locally, no API key.",
   "keywords": [
     "blur",
@@ -29,7 +29,7 @@
     "README.md"
   ],
   "scripts": {
-    "prepack": "node -e \"require('fs').copyFileSync('../README.md', 'README.md')\""
+    "prepack": "node -e \"const fs = require('fs'); fs.writeFileSync('README.md', fs.readFileSync('../README.md', 'utf8').replace(/<!-- source-only -->[\\s\\S]*?<!-- \\/source-only -->\\n*/g, ''))\""
   },
   "engines": {
     "node": ">=18"

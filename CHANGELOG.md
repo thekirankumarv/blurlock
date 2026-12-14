@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- npm and PyPI pages show only what package users need, without the clone, launcher and development sections
+
 ## 0.1.1
 
 - The npm page now shows the full guide, screenshots and demo

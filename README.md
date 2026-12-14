@@ -32,7 +32,11 @@ or, with Python's [uv](https://docs.astral.sh/uv/):
 uvx --torch-backend auto blurlock
 ```
 
-BlurLock opens in your browser. The first start downloads the AI runtime, so it takes a few minutes. No terminal? Use the [double-click launcher](#double-click-launcher-no-terminal).
+BlurLock opens in your browser. The first start downloads the AI runtime, so it takes a few minutes.
+
+<!-- source-only -->
+No terminal? Use the [double-click launcher](#double-click-launcher-no-terminal).
+<!-- /source-only -->
 
 ## Why BlurLock
 
@@ -56,7 +60,9 @@ BlurLock opens in your browser. The first start downloads the AI runtime, so it 
 - [Keyboard shortcuts](#keyboard-shortcuts)
 - [Troubleshooting](#troubleshooting)
 - [How it works](#how-it-works)
+<!-- source-only -->
 - [Development](#development)
+<!-- /source-only -->
 - [License](#license)
 
 ## See it work
@@ -115,7 +121,7 @@ The full walkthrough, with a photo and a video, is in [docs/walkthrough.mp4](htt
 - About 3–4 GB of free disk space for the runtime and one AI model.
 - An internet connection for the first start only.
 
-You don't need to install Python, ffmpeg or anything else yourself. The launcher handles it.
+You don't need to install Python, ffmpeg or anything else yourself. BlurLock sets it all up on the first start.
 
 ## Install and run
 
@@ -135,6 +141,7 @@ uvx --torch-backend auto blurlock
 
 Either one installs everything BlurLock needs the first time and opens it in your browser. `--torch-backend auto` picks the right PyTorch for your graphics card, which matters on Windows with NVIDIA. `pipx install blurlock` works too, but on Windows it installs the slower CPU-only PyTorch.
 
+<!-- source-only -->
 ### Double-click launcher (no terminal)
 
 1. Download the project: click **Code → Download ZIP** on this page and unzip it, or run:
@@ -162,6 +169,7 @@ SAM2_BUILD_CUDA=0 uv run blurlock
 ```
 
 On Windows PowerShell, use `$env:SAM2_BUILD_CUDA=0; uv run blurlock`.
+<!-- /source-only -->
 
 ### Where files are kept
 
@@ -260,9 +268,11 @@ Many editors put a blur on a separate layer. The original is still there underne
 
 ## Troubleshooting
 
+<!-- source-only -->
 **macOS says the launcher "cannot be opened".** Right-click `Start BlurLock.command` and choose **Open**, then **Open** again. You only need to do this once.
+<!-- /source-only -->
 
-**The browser didn't open.** Go to `http://127.0.0.1:7777` yourself. If that port is busy, the launcher window shows the address it used instead.
+**The browser didn't open.** Go to `http://127.0.0.1:7777` yourself. If that port is busy, the window you started it from shows the address it used instead.
 
 **Tracking is slow.** Switch to **Fast** in the AI menu, or trim the video to the part you need first. Each extra object adds about the same time again.
 
@@ -286,6 +296,7 @@ Many editors put a blur on a separate layer. The original is still there underne
 - On Apple Silicon, the heaviest parts of the model run in half precision, which makes tracking 2–3 times faster with the same accuracy.
 - Frames you select or correct are treated as ground truth. Tracking runs both forwards and backwards from them.
 
+<!-- source-only -->
 ```
 blurlock/
 ├── server.py     HTTP API, background jobs, startup
@@ -298,7 +309,9 @@ npm/              the `npx blurlock` launcher
 tests/            pytest suite
 docs/             README images and demo recordings
 ```
+<!-- /source-only -->
 
+<!-- source-only -->
 ## Development
 
 ```bash
@@ -308,6 +321,7 @@ uv run pytest
 ```
 
 Set `BLURLOCK_HOME` to keep models and sessions somewhere other than `~/.blurlock`. See [CONTRIBUTING.md](https://github.com/thekirankumarv/blurlock/blob/main/CONTRIBUTING.md) for the project layout and release steps, and [CHANGELOG.md](https://github.com/thekirankumarv/blurlock/blob/main/CHANGELOG.md) for what changed.
+<!-- /source-only -->
 
 ## License
 

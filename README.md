@@ -1,15 +1,40 @@
+<div align="center">
+
 # BlurLock
+
+**Hide anything in a photo or video, for good.**
+
+Click the thing you want gone. BlurLock selects it with AI, follows it through every frame of a video,<br>
+and burns the blur into the pixels so it can't be undone. Free, private, and fully on your computer.
 
 [![PyPI](https://img.shields.io/pypi/v/blurlock.svg)](https://pypi.org/project/blurlock/)
 [![npm](https://img.shields.io/npm/v/blurlock.svg)](https://www.npmjs.com/package/blurlock)
+[![PyPI downloads](https://img.shields.io/pypi/dm/blurlock.svg?label=pypi%20downloads)](https://pypi.org/project/blurlock/)
+[![npm downloads](https://img.shields.io/npm/dm/blurlock.svg?label=npm%20downloads)](https://www.npmjs.com/package/blurlock)
 [![CI](https://github.com/thekirankumarv/blurlock/actions/workflows/ci.yml/badge.svg)](https://github.com/thekirankumarv/blurlock/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/thekirankumarv/blurlock/blob/main/LICENSE)
 
-Hide anything in a photo or video. Click the thing you want gone. BlurLock selects it with AI, follows it through every frame of a video, and burns the blur into the pixels so it can't be undone.
-
 ![Two children tracked and blurred through a whole video, original on the left and BlurLock on the right](https://raw.githubusercontent.com/thekirankumarv/blurlock/main/docs/video-before-after.gif)
 
-<sub>One click on each child, one press of **Track**. Every frame of the 200-frame clip is covered, including fast jumps and when they pass behind each other.</sub>
+<sub>One click on each child, one press of <b>Track</b>. Every frame of the 200-frame clip is covered, including fast jumps and when they pass behind each other.</sub>
+
+</div>
+
+## Quick start
+
+```bash
+npx blurlock
+```
+
+or, with Python's [uv](https://docs.astral.sh/uv/):
+
+```bash
+uvx --torch-backend auto blurlock
+```
+
+BlurLock opens in your browser. The first start downloads the AI runtime, so it takes a few minutes. No terminal? Use the [double-click launcher](#double-click-launcher-no-terminal).
+
+## Why BlurLock
 
 - **Free.** No account, no subscription, no watermark.
 - **No API key.** The AI model runs on your own computer. Nothing calls a paid service.
@@ -18,6 +43,7 @@ Hide anything in a photo or video. Click the thing you want gone. BlurLock selec
 
 ## Contents
 
+- [Quick start](#quick-start)
 - [See it work](#see-it-work)
 - [Features](#features)
 - [Requirements](#requirements)

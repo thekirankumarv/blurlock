@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- The npm page now shows the full guide, screenshots and demo
+- Published to PyPI and npm from GitHub Actions with trusted publishing and provenance
+- Windows installs with NVIDIA graphics now build SAM 2 against the matching PyTorch
+- CI runs a clean install of the built package on macOS, Linux and Windows
+
 ## 0.1.0
 
 First release.

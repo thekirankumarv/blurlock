@@ -6,3 +6,4 @@ samples/
 *.pyc
 .DS_Store
 dist/
+npm/README.md

@@ -2,6 +2,10 @@
 
 Hide anything in a photo or video. Click the thing you want gone. BlurLock selects it with AI, follows it through every frame of a video, and burns the blur into the pixels so it can't be undone.
 
+![Two children tracked and blurred through a whole video, original on the left and BlurLock on the right](docs/video-before-after.gif)
+
+<sub>One click on each child, one press of **Track**. Every frame of the 200-frame clip is covered, including fast jumps and when they pass behind each other.</sub>
+
 - **Free.** No account, no subscription, no watermark.
 - **No API key.** The AI model runs on your own computer. Nothing calls a paid service.
 - **Private.** Your files never leave your machine. The app only listens on `127.0.0.1` and refuses requests from anywhere else.
@@ -9,6 +13,7 @@ Hide anything in a photo or video. Click the thing you want gone. BlurLock selec
 
 ## Contents
 
+- [See it work](#see-it-work)
 - [Features](#features)
 - [Requirements](#requirements)
 - [Install and run](#install-and-run)
@@ -22,6 +27,16 @@ Hide anything in a photo or video. Click the thing you want gone. BlurLock selec
 - [How it works](#how-it-works)
 - [Development](#development)
 - [License](#license)
+
+## See it work
+
+![Walkthrough: selecting two children, tracking them through the video, previewing and exporting](docs/walkthrough.gif)
+
+The full walkthrough, with a photo and a video, is in [docs/walkthrough.mp4](docs/walkthrough.mp4) (70 seconds). The tracking step is sped up in the recording; on an Apple M5 it took about two minutes for two objects.
+
+| Start | Photo: click to select | Video: tracked objects |
+| --- | --- | --- |
+| ![Home screen](docs/screen-home.jpg) | ![The truck selected with one click](docs/screen-photo.jpg) | ![Two tracked objects on the timeline](docs/screen-video.jpg) |
 
 ## Features
 
@@ -137,6 +152,8 @@ Each selection is an **object**. Click **+ Add** in the Objects panel (or press 
 
 ## Effects
 
+![The same photo with no effect, Blur, Pixelate and Solid](docs/effects.jpg)
+
 | Effect | What it does | Use it for |
 | --- | --- | --- |
 | **Blur** | Smooth blur. Strength sets how heavy it is. | Backgrounds, people in a crowd, a softer look. |
@@ -233,6 +250,7 @@ blurlock/
 ├── media.py      image and video reading and writing
 └── web/          the interface (index.html, app.js, styles.css)
 tests/            pytest suite
+docs/             README images and demo recordings
 ```
 
 ## Development
@@ -247,4 +265,4 @@ Set `BLURLOCK_HOME` to keep models and sessions somewhere other than `~/.blurloc
 
 ## License
 
-BlurLock is released under the [Apache License 2.0](LICENSE). It uses Meta's SAM 2.1 models, which are also Apache 2.0.
+BlurLock is released under the [Apache License 2.0](LICENSE). It uses Meta's SAM 2.1 models, which are also Apache 2.0. The demo photo and video come from the [SAM 2 repository](https://github.com/facebookresearch/sam2) examples.

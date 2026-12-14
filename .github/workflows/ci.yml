@@ -38,7 +38,7 @@ jobs:
           done
           cat server.log
           [ -n "$url" ]
-          curl -sf "$url/api/status" | tee status.json
+          curl -sf --retry 30 --retry-connrefused --retry-delay 1 "$url/api/status" | tee status.json
           curl -sf -o /dev/null "$url/"
           grep -q '"qualities"' status.json
 

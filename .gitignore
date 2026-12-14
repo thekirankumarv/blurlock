@@ -5,3 +5,4 @@ scratch/
 samples/
 *.pyc
 .DS_Store
+dist/

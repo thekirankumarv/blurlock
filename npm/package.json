@@ -1,0 +1,22 @@
+{
+  "name": "blurlock",
+  "version": "0.1.0",
+  "description": "Hide anything in photos and videos. AI click-to-select and video tracking, burned-in blur. Free, private, runs locally, no API key.",
+  "keywords": ["blur", "redact", "privacy", "video", "face-blur", "segment-anything", "sam2", "local-first"],
+  "homepage": "https://github.com/thekirankumarv/blurlock#readme",
+  "bugs": "https://github.com/thekirankumarv/blurlock/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thekirankumarv/blurlock.git",
+    "directory": "npm"
+  },
+  "license": "Apache-2.0",
+  "author": "Kiran Kumar V",
+  "bin": {
+    "blurlock": "bin/blurlock.js"
+  },
+  "files": ["bin"],
+  "engines": {
+    "node": ">=18"
+  }
+}

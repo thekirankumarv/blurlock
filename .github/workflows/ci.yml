@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  SAM2_BUILD_CUDA: "0"
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run pytest -q
+      - run: uv build
+      - name: Install the built package in a clean environment and start it
+        shell: bash
+        env:
+          BROWSER: "true"
+          BLURLOCK_HOME: ${{ runner.temp }}/blurlock
+          UV_TORCH_BACKEND: auto
+        run: |
+          uv tool run --isolated --from "$(ls dist/*.whl)" blurlock > server.log 2>&1 &
+          for i in $(seq 1 120); do
+            url=$(grep -o 'http://127.0.0.1:[0-9]*' server.log | head -1 || true)
+            [ -n "$url" ] && break
+            sleep 2
+          done
+          cat server.log
+          [ -n "$url" ]
+          curl -sf "$url/api/status" | tee status.json
+          curl -sf -o /dev/null "$url/"
+          grep -q '"qualities"' status.json
+
+  versions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node --check npm/bin/blurlock.js
+      - name: PyPI and npm versions match
+        run: |
+          py=$(grep -m1 '^version' pyproject.toml | cut -d'"' -f2)
+          js=$(node -p "require('./npm/package.json').version")
+          echo "pyproject $py, npm $js"
+          [ "$py" = "$js" ]

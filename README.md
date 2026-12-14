@@ -1,8 +1,13 @@
 # BlurLock
 
+[![PyPI](https://img.shields.io/pypi/v/blurlock.svg)](https://pypi.org/project/blurlock/)
+[![npm](https://img.shields.io/npm/v/blurlock.svg)](https://www.npmjs.com/package/blurlock)
+[![CI](https://github.com/thekirankumarv/blurlock/actions/workflows/ci.yml/badge.svg)](https://github.com/thekirankumarv/blurlock/actions/workflows/ci.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/thekirankumarv/blurlock/blob/main/LICENSE)
+
 Hide anything in a photo or video. Click the thing you want gone. BlurLock selects it with AI, follows it through every frame of a video, and burns the blur into the pixels so it can't be undone.
 
-![Two children tracked and blurred through a whole video, original on the left and BlurLock on the right](docs/video-before-after.gif)
+![Two children tracked and blurred through a whole video, original on the left and BlurLock on the right](https://raw.githubusercontent.com/thekirankumarv/blurlock/main/docs/video-before-after.gif)
 
 <sub>One click on each child, one press of **Track**. Every frame of the 200-frame clip is covered, including fast jumps and when they pass behind each other.</sub>
 
@@ -30,13 +35,13 @@ Hide anything in a photo or video. Click the thing you want gone. BlurLock selec
 
 ## See it work
 
-![Walkthrough: selecting two children, tracking them through the video, previewing and exporting](docs/walkthrough.gif)
+![Walkthrough: selecting two children, tracking them through the video, previewing and exporting](https://raw.githubusercontent.com/thekirankumarv/blurlock/main/docs/walkthrough.gif)
 
-The full walkthrough, with a photo and a video, is in [docs/walkthrough.mp4](docs/walkthrough.mp4) (70 seconds). The tracking step is sped up in the recording; on an Apple M5 it took about two minutes for two objects.
+The full walkthrough, with a photo and a video, is in [docs/walkthrough.mp4](https://github.com/thekirankumarv/blurlock/blob/main/docs/walkthrough.mp4) (70 seconds). The tracking step is sped up in the recording; on an Apple M5 it took about two minutes for two objects.
 
 | Start | Photo: click to select | Video: tracked objects |
 | --- | --- | --- |
-| ![Home screen](docs/screen-home.jpg) | ![The truck selected with one click](docs/screen-photo.jpg) | ![Two tracked objects on the timeline](docs/screen-video.jpg) |
+| ![Home screen](https://raw.githubusercontent.com/thekirankumarv/blurlock/main/docs/screen-home.jpg) | ![The truck selected with one click](https://raw.githubusercontent.com/thekirankumarv/blurlock/main/docs/screen-photo.jpg) | ![Two tracked objects on the timeline](https://raw.githubusercontent.com/thekirankumarv/blurlock/main/docs/screen-video.jpg) |
 
 ## Features
 
@@ -88,7 +93,23 @@ You don't need to install Python, ffmpeg or anything else yourself. The launcher
 
 ## Install and run
 
-### The easy way
+### One command
+
+If you have Node.js:
+
+```bash
+npx blurlock
+```
+
+If you have Python's [uv](https://docs.astral.sh/uv/):
+
+```bash
+uvx --torch-backend auto blurlock
+```
+
+Either one installs everything BlurLock needs the first time and opens it in your browser. `--torch-backend auto` picks the right PyTorch for your graphics card, which matters on Windows with NVIDIA. `pipx install blurlock` works too, but on Windows it installs the slower CPU-only PyTorch.
+
+### Double-click launcher (no terminal)
 
 1. Download the project: click **Code → Download ZIP** on this page and unzip it, or run:
    ```bash
@@ -106,9 +127,7 @@ You don't need to install Python, ffmpeg or anything else yourself. The launcher
 
 The first start takes a few minutes. It installs [uv](https://docs.astral.sh/uv/) (a small Python manager), then Python, PyTorch and the other libraries, about 2–3 GB in total. Click the AI pill in the top-right corner to download a model. After that, BlurLock starts in seconds and works without internet.
 
-### From a terminal
-
-If you already have [uv](https://docs.astral.sh/uv/getting-started/installation/):
+### From source
 
 ```bash
 git clone https://github.com/thekirankumarv/blurlock.git
@@ -125,7 +144,7 @@ Everything BlurLock stores lives in `~/.blurlock` (`C:\Users\<you>\.blurlock` on
 - `models/`: the downloaded AI models.
 - `sessions/`: working copies of the files you open. Anything older than 24 hours is deleted the next time BlurLock starts.
 
-To uninstall, delete the project folder and `~/.blurlock`.
+To uninstall, delete `~/.blurlock` and the project folder if you downloaded one. If you used `npx` or `uvx`, also run `uv cache clean blurlock`.
 
 ## How to use it
 
@@ -152,7 +171,7 @@ Each selection is an **object**. Click **+ Add** in the Objects panel (or press 
 
 ## Effects
 
-![The same photo with no effect, Blur, Pixelate and Solid](docs/effects.jpg)
+![The same photo with no effect, Blur, Pixelate and Solid](https://raw.githubusercontent.com/thekirankumarv/blurlock/main/docs/effects.jpg)
 
 | Effect | What it does | Use it for |
 | --- | --- | --- |
@@ -249,6 +268,7 @@ blurlock/
 ├── effects.py    blur, pixelate, solid, secure mode, edge refinement
 ├── media.py      image and video reading and writing
 └── web/          the interface (index.html, app.js, styles.css)
+npm/              the `npx blurlock` launcher
 tests/            pytest suite
 docs/             README images and demo recordings
 ```
@@ -261,8 +281,8 @@ uv run blurlock
 uv run pytest
 ```
 
-Set `BLURLOCK_HOME` to keep models and sessions somewhere other than `~/.blurlock`.
+Set `BLURLOCK_HOME` to keep models and sessions somewhere other than `~/.blurlock`. See [CONTRIBUTING.md](https://github.com/thekirankumarv/blurlock/blob/main/CONTRIBUTING.md) for the project layout and release steps, and [CHANGELOG.md](https://github.com/thekirankumarv/blurlock/blob/main/CHANGELOG.md) for what changed.
 
 ## License
 
-BlurLock is released under the [Apache License 2.0](LICENSE). It uses Meta's SAM 2.1 models, which are also Apache 2.0. The demo photo and video come from the [SAM 2 repository](https://github.com/facebookresearch/sam2) examples.
+BlurLock is released under the [Apache License 2.0](https://github.com/thekirankumarv/blurlock/blob/main/LICENSE). It uses Meta's SAM 2.1 models, which are also Apache 2.0. The demo photo and video come from the [SAM 2 repository](https://github.com/facebookresearch/sam2) examples.

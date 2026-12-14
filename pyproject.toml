@@ -65,3 +65,6 @@ torchvision = [{ index = "pytorch-cuda", marker = "sys_platform == 'win32'" }]
 name = "pytorch-cuda"
 url = "https://download.pytorch.org/whl/cu132"
 explicit = true
+
+[tool.uv.extra-build-dependencies]
+sam2 = [{ requirement = "torch", match-runtime = true }]

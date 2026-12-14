@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BlurLock</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2313151a'/><circle cx='16' cy='16' r='8' fill='none' stroke='%233ddc97' stroke-width='3' stroke-dasharray='3 2.4'/></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><circle cx="16" cy="16" r="8"/></svg>
+      <span>BlurLock</span>
+    </div>
+    <div class="file-meta" id="fileMeta">
+      <label class="name-field" title="Click to rename the exported file">
+        <input id="exportName" spellcheck="false" aria-label="Export file name">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5l5 5L10 19l-5 1 1-5z"/></svg>
+      </label>
+      <span id="fileInfo"></span>
+    </div>
+    <div class="topbar-actions">
+      <div class="engine" id="engine">
+        <button class="engine-pill" id="enginePill" aria-haspopup="true" aria-expanded="false">
+          <span class="dot"></span><span id="engineText">Starting AI…</span>
+        </button>
+        <div class="menu" id="qualityMenu" role="menu" hidden>
+          <div class="menu-title">AI quality</div>
+          <div id="qualityRows"></div>
+          <p class="menu-note">Models are downloaded once and stored on this computer.</p>
+        </div>
+      </div>
+      <button class="btn ghost help-btn" id="helpBtn" title="Help, guide and tour (?)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.2"/><path d="M12 17h.01"/></svg>
+        <span>Help</span>
+      </button>
+      <button class="btn ghost" id="newBtn" hidden>New file</button>
+      <button class="btn primary" id="exportBtn" hidden disabled>Export</button>
+    </div>
+  </header>
+
+  <main id="landing" class="landing">
+    <label class="drop" id="drop">
+      <input type="file" id="fileInput" accept="image/*,video/*,.heic,.heif,.mov,.mkv">
+      <div class="drop-art" aria-hidden="true">
+        <span class="frame f1"></span><span class="frame f2"></span><span class="frame f3"></span>
+      </div>
+      <h1>Hide anything in a photo or video</h1>
+      <p>Click the thing you want gone. BlurLock follows it through every frame and burns the effect into the pixels.</p>
+      <span class="btn primary lg">Choose a file</span>
+      <small>or drop it here · JPG, PNG, HEIC, MP4, MOV and more</small>
+    </label>
+    <ul class="promises">
+      <li><b>Private</b> Everything runs on this computer. Nothing is uploaded.</li>
+      <li><b>Follows motion</b> AI tracking, no keyframes to set by hand.</li>
+      <li><b>Burned in</b> No layers to peel off. Secure mode destroys the detail.</li>
+    </ul>
+  </main>
+
+  <main id="editor" class="editor" hidden>
+    <nav class="tools" aria-label="Tools">
+      <button class="tool" data-tool="select" title="Smart select (S)">
+        <svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/><path d="M17 15l3 3"/></svg><span>Select</span>
+      </button>
+      <button class="tool" data-tool="box" title="Box select (B)">
+        <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2" stroke-dasharray="3 2.5"/></svg><span>Box</span>
+      </button>
+      <button class="tool" data-tool="brush" title="Brush (P)">
+        <svg viewBox="0 0 24 24"><path d="M14.5 4.5l5 5L10 19l-5 1 1-5z"/></svg><span>Brush</span>
+      </button>
+      <button class="tool" data-tool="eraser" title="Eraser (E)">
+        <svg viewBox="0 0 24 24"><path d="M8 20h11"/><path d="M4.5 14.5l9-9 6 6-8 8H9z"/></svg><span>Erase</span>
+      </button>
+      <hr>
+      <button class="tool small" id="undoBtn" data-tip="Undo  ⌘Z" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
+      <button class="tool small" id="redoBtn" data-tip="Redo  ⇧⌘Z" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button>
+      <button class="tool small" id="clearBtn" title="Clear this frame"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+    </nav>
+
+    <section class="stage" id="stage">
+      <div class="stage-bar">
+        <div class="seg" id="viewSeg" role="tablist">
+          <button data-view="edit" class="on" title="Edit (Tab)">Edit</button>
+          <button data-view="preview" title="Preview (Tab)">Preview</button>
+        </div>
+        <div class="tool-opts" id="toolOpts"></div>
+        <div class="zoom">
+          <button id="zoomOut" title="Zoom out">−</button>
+          <button id="zoomFit" title="Fit to screen"><span id="zoomLabel">100%</span></button>
+          <button id="zoomIn" title="Zoom in">+</button>
+        </div>
+      </div>
+      <canvas id="canvas"></canvas>
+      <div class="busy" id="busy" hidden><span class="spinner"></span><span id="busyText">Thinking…</span></div>
+      <div class="hint" id="hint"></div>
+    </section>
+
+    <aside class="panel">
+      <section id="objectsSection">
+        <header><h2>Objects</h2><button class="link" id="addObj" title="New object (N)">+ Add</button></header>
+        <ul class="objects" id="objects"></ul>
+      </section>
+      <section id="effectSection">
+        <header><h2>Effect</h2></header>
+        <div class="seg full" id="modeSeg">
+          <button data-mode="blur">Blur</button>
+          <button data-mode="pixelate">Pixelate</button>
+          <button data-mode="solid">Solid</button>
+        </div>
+        <label class="field" id="strengthField">
+          <span>Strength <output id="strengthOut"></output></span>
+          <input type="range" id="strength" min="5" max="100" step="1">
+        </label>
+        <div class="field" id="colorField">
+          <span>Color</span>
+          <div class="swatches" id="swatches">
+            <button data-color="#000000" style="--c:#000"></button>
+            <button data-color="#ffffff" style="--c:#fff"></button>
+            <button data-color="#7a7f87" style="--c:#7a7f87"></button>
+            <label class="custom" title="Custom color"><input type="color" id="customColor"></label>
+          </div>
+        </div>
+        <label class="field">
+          <span>Edge padding <output id="marginOut"></output></span>
+          <input type="range" id="margin" min="0" max="30" step="1">
+        </label>
+        <label class="field">
+          <span>Soft edge <output id="featherOut"></output></span>
+          <input type="range" id="feather" min="0" max="20" step="1">
+        </label>
+        <label class="switch">
+          <input type="checkbox" id="secure">
+          <span class="track"><span></span></span>
+          <span class="switch-text"><b>Secure mode</b><small>Detail is destroyed before the effect, so it can't be recovered. Turn off for a lighter, see-through blur.</small></span>
+        </label>
+        <p class="warn" id="secureWarn" hidden>Without secure mode a light blur or pixelation can sometimes be partly reversed.</p>
+      </section>
+    </aside>
+
+    <footer class="timeline" id="timeline" hidden>
+      <button class="icon-btn" id="playBtn" title="Play (Space)">
+        <svg class="play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>
+        <svg class="pause" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
+      </button>
+      <div class="time"><span id="timeNow">0:00.0</span><span class="sep">/</span><span id="timeTotal">0:00.0</span></div>
+      <div class="scrub" id="scrub"><canvas id="scrubCanvas"></canvas></div>
+      <button class="btn warn-btn" id="reviewBtn" hidden title="Jump to the next frame worth checking"></button>
+      <button class="btn primary" id="trackBtn"><span class="fill"></span><span class="label">Track</span></button>
+    </footer>
+  </main>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="dialog">
+      <h3 id="dlgTitle"></h3>
+      <p id="dlgText"></p>
+      <div class="progress" id="dlgProgress"><span></span></div>
+      <div class="dialog-actions" id="dlgActions"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="help" hidden>
+    <div class="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <header class="help-head">
+        <h3 id="helpTitle">Help</h3>
+        <div class="seg" id="helpTabs" role="tablist">
+          <button data-tab="guide" class="on">Guide</button>
+          <button data-tab="faq">FAQ</button>
+        </div>
+        <button class="btn primary" id="tourBtn">Take the tour</button>
+        <button class="close" id="helpClose" aria-label="Close help">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+
+      <div class="help-body" data-pane="guide">
+        <section>
+          <h4>How it works in 4 steps</h4>
+          <ol class="steps">
+            <li><b>Open</b> a photo or video. It never leaves your computer.</li>
+            <li><b>Select</b> what to hide by clicking it. The AI finds the exact outline.</li>
+            <li><b>Track</b> (video only). One press follows it through every frame.</li>
+            <li><b>Export</b> a new file with the effect burned into the pixels. Your original is not touched.</li>
+          </ol>
+        </section>
+
+        <section>
+          <h4>Tools <span>left bar</span></h4>
+          <dl>
+            <dt>Select <kbd>S</kbd></dt><dd>Click anything and the AI selects all of it. Click more spots to grow the selection. Hold <kbd>Alt</kbd> or right-click to remove a part.</dd>
+            <dt>Box <kbd>B</kbd></dt><dd>Drag a rectangle around something. Good for text, screens, and number plates.</dd>
+            <dt>Brush <kbd>P</kbd></dt><dd>Paint the selection by hand for full control. <kbd>[</kbd> <kbd>]</kbd> change the size.</dd>
+            <dt>Erase <kbd>E</kbd></dt><dd>Paint away parts of the selection.</dd>
+            <dt>Undo / Redo</dt><dd><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd> (<kbd>Ctrl</kbd> on Windows). Steps back through your clicks and strokes on this frame.</dd>
+            <dt>Clear</dt><dd>Removes this object's selection on this frame.</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h4>Objects <span>right panel</span></h4>
+          <dl>
+            <dt>Object</dt><dd>One thing you want hidden, such as a face, a person, or a plate. Each one has its own colour. Use a separate object for each thing so tracking stays accurate.</dd>
+            <dt>+ Add <kbd>N</kbd></dt><dd>Starts a new object. Then click the next thing in the picture.</dd>
+            <dt>empty · keys · tracked</dt><dd><i>empty</i>: nothing selected yet. <i>keys</i>: the frames where you selected it yourself. <i>tracked</i>: followed through the whole video.</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h4>Effect <span>right panel</span></h4>
+          <dl>
+            <dt>Blur</dt><dd>A smooth, frosted look.</dd>
+            <dt>Pixelate</dt><dd>Mosaic blocks.</dd>
+            <dt>Solid</dt><dd>A flat colour, black by default. It keeps nothing of the original, so it is the safest choice.</dd>
+            <dt>Strength</dt><dd>Light to strong. With Secure mode on, small or close-up things always get enough coverage to stay unreadable.</dd>
+            <dt>Edge padding</dt><dd>Grows the covered area a little past the outline, so no edge peeks out when something moves fast.</dd>
+            <dt>Soft edge</dt><dd>Fades the border so the effect blends in. The inside always stays fully covered.</dd>
+            <dt>Secure mode</dt><dd>Destroys the detail before applying the effect, so deblur tools and AI cannot bring it back. Turn it off only if you want a light, see-through blur.</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h4>Video <span>bottom bar</span></h4>
+          <dl>
+            <dt>Timeline</dt><dd>Drag to move through the video. <kbd>←</kbd> <kbd>→</kbd> step one frame (<kbd>Shift</kbd> for 10). <kbd>Space</kbd> plays.</dd>
+            <dt>Green bar</dt><dd>These frames are tracked and covered.</dd>
+            <dt>Amber bar</dt><dd>You changed something, so these frames need a Re-track.</dd>
+            <dt>Diamonds</dt><dd>Keys: the frames where you selected an object yourself.</dd>
+            <dt>Amber ticks</dt><dd>Frames where the AI was unsure. They are worth a quick look. <i>N to check</i> jumps to the next one.</dd>
+            <dt>Track / Re-track</dt><dd>Follows every object through the whole video. After fixing any frame, press Re-track to carry the fix through.</dd>
+          </dl>
+        </section>
+
+        <section>
+          <h4>Top bar</h4>
+          <dl>
+            <dt>File name</dt><dd>Click it to choose what the exported file is called.</dd>
+            <dt>Edit / Preview <kbd>Tab</kbd></dt><dd>Edit shows coloured selections. Preview shows exactly what the export will look like.</dd>
+            <dt>AI quality</dt><dd>The pill at the top right. <i>Fast</i> suits older computers, <i>Balanced</i> is the default, and <i>Best</i> needs a strong graphics card.</dd>
+            <dt>Export</dt><dd>Saves a new file to your Downloads folder.</dd>
+          </dl>
+        </section>
+      </div>
+
+      <div class="help-body" data-pane="faq" hidden>
+        <details open><summary>Is anything uploaded to the internet?</summary><p>No. BlurLock runs entirely on your computer. The internet is used only once, to download the AI model the first time you start it.</p></details>
+        <details><summary>Do I have to set keyframes by hand for video?</summary><p>No. Select the thing once on any frame and press <b>Track</b>. The AI follows it forwards and backwards through the whole video. You only click again if it slips somewhere.</p></details>
+        <details><summary>Tracking lost the object on some frames. How do I fix it?</summary><p>Go to a frame where it is wrong, make that object active, and click it again (or use the brush). Then press <b>Re-track</b>. Your fix becomes a key, and tracking uses it for the whole video.</p></details>
+        <details><summary>What are the amber ticks on the timeline?</summary><p>Frames where the selection changed suddenly, for example when something blocks the object or it moves very fast. BlurLock keeps the last good selection there to stay safe, but it is worth a quick look. <b>N to check</b> jumps between them.</p></details>
+        <details><summary>Can someone remove the blur from my export?</summary><p>There are no layers to remove, because the effect is part of the pixels. With <b>Secure mode</b> on, the detail is destroyed before the blur, so deblur tools and AI have nothing to recover. <b>Solid</b> keeps nothing at all, which makes it the safest choice for passwords, documents, and IDs.</p></details>
+        <details><summary>Which effect should I use?</summary><p><b>Solid</b> for anything sensitive, such as documents, screens, and IDs. <b>Blur</b> for faces and people when you want it to look natural. <b>Pixelate</b> for the classic censored look.</p></details>
+        <details><summary>Is my original file changed?</summary><p>Never. Export always creates a new file. Location, camera details and hidden thumbnails from the original are left out.</p></details>
+        <details><summary>Why is tracking slow?</summary><p>The AI checks every frame for every object on your own computer. A computer with an NVIDIA graphics card is fastest, and Apple Silicon Macs are good. On slower machines, switch the quality pill to <b>Fast</b>. Short clips and fewer objects also track faster.</p></details>
+        <details><summary>Which AI quality should I choose?</summary><p><b>Balanced</b> suits most computers. Use <b>Fast</b> if tracking is slow, and <b>Best</b> on a powerful graphics card for the most precise edges.</p></details>
+        <details><summary>The selection grabbed too much or too little.</summary><p>Click more spots to add to it, and <kbd>Alt</kbd>-click spots to remove. For tricky edges, switch to the <b>Brush</b> or <b>Erase</b> tool. Zoom in with a pinch or the scroll wheel.</p></details>
+        <details><summary>Does the video keep its sound?</summary><p>Yes. Audio is copied into the exported video. Videos are saved as MP4, which plays everywhere.</p></details>
+        <details><summary>Which files can I open?</summary><p>Photos: JPG, PNG, HEIC, WebP and more. Videos: MP4, MOV, MKV, WebM and most phone formats.</p></details>
+        <details><summary>Where are my working files kept?</summary><p>In the <code>.blurlock</code> folder in your home folder. Anything older than a day is cleaned up the next time you start BlurLock.</p></details>
+      </div>
+    </div>
+  </div>
+
+  <div class="tour" id="tour" hidden>
+    <div class="tour-spot" id="tourSpot"></div>
+    <div class="tour-card" id="tourCard" role="dialog" aria-live="polite">
+      <div class="tour-step" id="tourStep"></div>
+      <h4 id="tourTitle"></h4>
+      <p id="tourText"></p>
+      <div class="tour-actions">
+        <button class="link muted" id="tourSkip">Skip tour</button>
+        <button class="btn ghost" id="tourBack">Back</button>
+        <button class="btn primary" id="tourNext">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

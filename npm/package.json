@@ -1,6 +1,6 @@
 {
   "name": "blurlock",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Hide anything in photos and videos. AI click-to-select and video tracking, burned-in blur. Free, private, runs locally, no API key.",
   "keywords": [
     "blur",

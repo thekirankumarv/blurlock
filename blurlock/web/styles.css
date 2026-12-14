@@ -47,8 +47,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 }
 .brand { display: flex; align-items: center; gap: 9px; font-weight: 650; letter-spacing: -.01em; }
 .logo { width: 24px; height: 24px; }
-.logo rect { fill: #1b1f24; stroke: none; }
-.logo circle { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 3 2.4; }
 .file-meta { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .file-meta { display: flex; align-items: center; gap: 10px; }
 .file-meta:has(#fileInfo:empty) .name-field { display: none; }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- New logo in the app header, browser tab, README and package pages
+
 ## 0.1.2
 
 - npm and PyPI pages show only what package users need, without the clone, launcher and development sections

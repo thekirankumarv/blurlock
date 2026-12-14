@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="https://raw.githubusercontent.com/thekirankumarv/blurlock/main/docs/logo.png" width="96" height="96" alt="BlurLock logo">
+
 # BlurLock
 
 **Hide anything in a photo or video, for good.**
@@ -304,7 +306,7 @@ blurlock/
 ├── session.py    per-file state: frames, selections, tracking, export
 ├── effects.py    blur, pixelate, solid, secure mode, edge refinement
 ├── media.py      image and video reading and writing
-└── web/          the interface (index.html, app.js, styles.css)
+└── web/          the interface (index.html, app.js, styles.css, logo.svg)
 npm/              the `npx blurlock` launcher
 tests/            pytest suite
 docs/             README images and demo recordings
